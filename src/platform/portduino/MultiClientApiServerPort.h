@@ -3,6 +3,9 @@
 #include <memory>
 #include <vector>
 
+// configuration.h must come first: its DebugConfiguration.h -> SerialConsole.h
+// chain needs StreamAPI (declared mid-parse of StreamAPI.h) already complete.
+#include "configuration.h"
 #include "mesh/api/WiFiServerAPI.h"
 
 /**
