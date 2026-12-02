@@ -403,6 +403,10 @@ def main():
         reason = B.routing_error_reason(nak.packet)
         # Sim (no real radio) always ends in MAX_RETRANSMIT; on hardware an
         # unknown-node DM may instead NAK with NO_ROUTE/TIMEOUT, or be ACKed.
+        # 2.8.x defaults DMs to PKI encryption, so a plaintext DM to an
+        # unknown node NAKs with a PKI_* / BAD_REQUEST / NOT_AUTHORIZED code
+        # before it ever hits the radio — all of those prove the routing
+        # response came back owner-routed, which is what this section tests.
         accepted = (
             (ROUTING_MAX_RETRANSMIT,)
             if args.sim
@@ -412,6 +416,13 @@ def main():
                 mesh_pb2.Routing.Error.NO_ROUTE,
                 mesh_pb2.Routing.Error.TIMEOUT,
                 mesh_pb2.Routing.Error.GOT_NAK,
+                mesh_pb2.Routing.Error.BAD_REQUEST,
+                mesh_pb2.Routing.Error.NOT_AUTHORIZED,
+                mesh_pb2.Routing.Error.PKI_FAILED,
+                mesh_pb2.Routing.Error.PKI_UNKNOWN_PUBKEY,
+                mesh_pb2.Routing.Error.ADMIN_BAD_SESSION_KEY,
+                mesh_pb2.Routing.Error.ADMIN_PUBLIC_KEY_UNAUTHORIZED,
+                mesh_pb2.Routing.Error.PKI_SEND_FAIL_PUBLIC_KEY,
             )
         )
         print(f"      (routing error_reason={reason})")
