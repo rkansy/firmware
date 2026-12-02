@@ -416,13 +416,15 @@ def main():
                 mesh_pb2.Routing.Error.NO_ROUTE,
                 mesh_pb2.Routing.Error.TIMEOUT,
                 mesh_pb2.Routing.Error.GOT_NAK,
-                mesh_pb2.Routing.Error.BAD_REQUEST,
-                mesh_pb2.Routing.Error.NOT_AUTHORIZED,
-                mesh_pb2.Routing.Error.PKI_FAILED,
-                mesh_pb2.Routing.Error.PKI_UNKNOWN_PUBKEY,
-                mesh_pb2.Routing.Error.ADMIN_BAD_SESSION_KEY,
-                mesh_pb2.Routing.Error.ADMIN_PUBLIC_KEY_UNAUTHORIZED,
-                mesh_pb2.Routing.Error.PKI_SEND_FAIL_PUBLIC_KEY,
+                # 2.8.x PKI/access codes by raw value: the box's system
+                # python-meshtastic (2.6.0) predates the new enum names.
+                32,  # BAD_REQUEST
+                33,  # NOT_AUTHORIZED
+                34,  # PKI_FAILED
+                35,  # PKI_UNKNOWN_PUBKEY
+                36,  # ADMIN_BAD_SESSION_KEY
+                37,  # ADMIN_PUBLIC_KEY_UNAUTHORIZED
+                39,  # PKI_SEND_FAIL_PUBLIC_KEY
             )
         )
         print(f"      (routing error_reason={reason})")
