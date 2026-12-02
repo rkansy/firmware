@@ -607,7 +607,8 @@ bool PhoneAPI::handleToRadio(const uint8_t *buf, size_t bufLength)
                 // client's get_file) would otherwise hang until timeout;
                 // fail fast with a notification instead.
                 sendNotification(meshtastic_LogRecord_Level_WARNING, 0,
-                                 "XModem file transfer is not supported in multi-client mode; use the web UI");
+                                 "XModem file transfer is not supported in multi-client mode; use the web UI",
+                                 meshtastic_ClientNotification_NotificationType_UNSET);
                 return false;
             }
 #ifdef FSCom
